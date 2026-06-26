@@ -1,0 +1,19 @@
+schemas/
+│
+├── employee.py
+│      CreateEmployeeRequest
+│      UpdateEmployeeRequest
+│      EmployeeResponse
+│      EmployeeListResponse
+│
+├── shift.py
+│      CreateShiftRequest
+│      UpdateShiftRequest
+│      ShiftResponse
+│      ShiftListResponse
+│
+├── leave.py
+│
+├── roster.py
+│
+└── attendance.py

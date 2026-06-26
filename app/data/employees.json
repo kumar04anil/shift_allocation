@@ -1,0 +1,22 @@
+[
+  {
+    "employee_id": "EMP001",
+    "employee_code": "1001",
+    "employee_name": "Anil Kumar",
+    "designation": "Operator",
+    "department": "Production",
+    "is_manager": false,
+    "seniority_rank": 1,
+    "active": true
+  },
+  {
+    "employee_id": "EMP002",
+    "employee_code": "1002",
+    "employee_name": "Ravi Kumar",
+    "designation": "Operator",
+    "department": "Production",
+    "is_manager": false,
+    "seniority_rank": 2,
+    "active": true
+  }
+]

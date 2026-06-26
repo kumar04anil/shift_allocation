@@ -1,0 +1,23 @@
+[
+    {
+        "shift_code": "A",
+        "shift_name": "Morning",
+        "start_time": "06:00",
+        "end_time": "14:00"
+    }
+
+,
+    {
+        "shift_code": "B",
+        "shift_name": "Afternoon",
+        "start_time": "14:00",
+        "end_time": "22:00"
+    }
+,
+    {
+    "shift_code": "C",
+    "shift_name": "Night",
+    "start_time": "22:00",
+    "end_time": "06:00"
+}
+]

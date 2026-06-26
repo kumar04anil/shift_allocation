@@ -1,0 +1,35 @@
+models/
+    employee.py
+    shift.py
+    leave.py
+    weekly_off.py
+    daily_shift_roster.py
+    weekly_shift_assignment.py
+    employee_shift_history.py
+
+
+models/
+│
+├── employee.py
+│      Employee
+│
+├── shift.py
+│      Shift
+│
+├── leave.py
+│      Leave
+│
+├── roster.py
+│      Roster
+│
+├── attendance.py
+│      Attendance
+│
+├── swap_request.py
+│      ShiftSwapRequest
+│
+├── notification.py
+│      Notification
+│
+└── audit.py
+       AuditLog
