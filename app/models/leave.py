@@ -1,5 +1,6 @@
 from datetime import date
 from pydantic import BaseModel
+from app.db.base import Base
 
 
 class ApplyLeaveRequest(BaseModel):

@@ -1,14 +1,17 @@
 from fastapi import HTTPException, status
+from sqlalchemy import asc, desc
+from sqlalchemy.sql import Select
 
 
-def sort_items(
-    items: list,
+def apply_sorting(
+    stmt: Select,
+    model,
     sort_by: str,
     sort_order: str,
-    allowed_fields: set[str],
-):
+    allowed_fields: tuple[str, ...],
+) -> Select:
     """
-    Sort a list of objects by a given attribute.
+    Apply sorting to a SQLAlchemy Select statement.
     """
 
     if sort_by not in allowed_fields:
@@ -25,9 +28,9 @@ def sort_items(
             detail="sort_order must be 'asc' or 'desc'."
         )
 
-    items.sort(
-        key=lambda item: getattr(item, sort_by),
-        reverse=(sort_order == "desc"),
-    )
+    column = getattr(model, sort_by)
 
-    return items
+    if sort_order == "desc":
+        return stmt.order_by(desc(column))
+
+    return stmt.order_by(asc(column))

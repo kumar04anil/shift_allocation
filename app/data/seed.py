@@ -1,6 +1,7 @@
 from datetime import date
 from app.models.employee import Employee
 from app.database.memory import employees
+from app.repositories.employee_repository import employees
 
 #Seed data for testing
 def seed_employees():

@@ -1,0 +1,57 @@
+# Try creating a morning shift
+{
+  "shift_code": "M",
+  "shift_name": "Morning Shift",
+  "start_time": "06:00:00",
+  "end_time": "14:00:00",
+  "handover_duration_minutes": 180,
+  "minimum_staff": 8,
+  "maximum_staff": 12,
+  "allow_overtime": false
+}
+
+# Minium staff validation
+{
+  "shift_code": "E",
+  "shift_name": "Evening",
+  "start_time": "14:00:00",
+  "end_time": "22:00:00",
+  "handover_duration_minutes": 180,
+  "minimum_staff": 20,
+  "maximum_staff": 10,
+  "allow_overtime": false
+}
+
+# Morning
+{
+  "shift_code": "M",
+  "shift_name": "Morning",
+  "start_time": "06:00:00",
+  "end_time": "14:00:00",
+  "handover_duration_minutes": 30,
+  "minimum_staff": 8,
+  "maximum_staff": 12,
+  "allow_overtime": false
+}
+# Evening
+{
+  "shift_code": "E",
+  "shift_name": "Evening",
+  "start_time": "14:00:00",
+  "end_time": "22:00:00",
+  "handover_duration_minutes": 30,
+  "minimum_staff": 8,
+  "maximum_staff": 12,
+  "allow_overtime": true
+}
+# Night
+{
+  "shift_code": "N",
+  "shift_name": "Night",
+  "start_time": "22:00:00",
+  "end_time": "06:00:00",
+  "handover_duration_minutes": 30,
+  "minimum_staff": 6,
+  "maximum_staff": 10,
+  "allow_overtime": true
+}

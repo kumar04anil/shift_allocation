@@ -1,16 +1,33 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
-from app.api.employee import router as employee_router
-from app.data.seed import seed_employees
+import app.models
 
-seed_employees()
+from app.db.base import Base
+from app.db.session import engine
+
+from app.api.employee import router as employee_router
+from app.api.shift import router as shift_router
+from app.api.roster import router as roster_router
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    Lifespan context manager for FastAPI application.
+    """
+
+    Base.metadata.create_all(bind=engine)
+
+    yield
+
 
 app = FastAPI(
     title="Shift Allocation System",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan,
 )
-
-app.include_router(employee_router)
 
 
 @app.get("/")
@@ -19,3 +36,13 @@ def root():
         "message": "Shift Allocation API Running"
     }
 
+
+app.include_router(employee_router)
+
+app.include_router(
+    shift_router,
+    prefix="/api/v1/shifts",
+    tags=["Shift Management"],
+)
+
+app.include_router(roster_router)

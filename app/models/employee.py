@@ -1,16 +1,69 @@
 from datetime import date
-from pydantic import BaseModel
 
-class Employee(BaseModel):
-    employee_id: str
-    employee_code: str
-    employee_name: str
+from sqlalchemy import Boolean, Column, Date, Integer, String
+from sqlalchemy.orm import Mapped, mapped_column
 
-    designation: str
-    department: str
+from app.common.mixins import TimestampMixin
+from app.db.base import Base
+from app.enums.employee_rank import EmployeeRank
 
-    date_of_joining: date
 
-    is_manager: bool = False
+class Employee(Base, TimestampMixin):
+    __tablename__ = "employees"
 
-    active: bool = True
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        autoincrement=True,
+    )
+
+    employee_id: Mapped[str] = mapped_column(
+        String(20),
+        unique=True,
+        nullable=False,
+        index=True,
+    )
+
+    employee_code: Mapped[str] = mapped_column(
+        String(20),
+        unique=True,
+        nullable=False,
+        index=True,
+    )
+
+    employee_name: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False,
+    )
+
+    designation: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False,
+    )
+
+    department: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False,
+    )
+
+    date_of_joining: Mapped[date] = mapped_column(
+        Date,
+        nullable=False,
+    )
+
+    is_manager: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        nullable=False,
+    )
+
+    active: Mapped[bool] = mapped_column(
+        Boolean,
+        default=True,
+        nullable=False,
+    )
+
+    employee_rank = Column(
+    String(3),
+    nullable=False,
+)

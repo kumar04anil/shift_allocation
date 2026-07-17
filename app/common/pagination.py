@@ -1,27 +1,21 @@
-import math
+from sqlalchemy.sql import Select
 
 
-def paginate(items: list, page: int, page_size: int):
+def apply_pagination(
+    stmt: Select,
+    page: int,
+    page_size: int,
+) -> Select:
     """
-    Paginate a list of items.
-
-    Returns:
-        page_items,
-        total_records,
-        total_pages
+    Apply pagination to a SQLAlchemy Select statement.
     """
 
-    total_records = len(items)
+    if page < 1:
+        page = 1
 
-    total_pages = (
-        math.ceil(total_records / page_size)
-        if total_records
-        else 1
-    )
+    if page_size < 1:
+        page_size = 10
 
-    start = (page - 1) * page_size
-    end = start + page_size
-
-    page_items = items[start:end]
-
-    return page_items, total_records, total_pages
+    return stmt.offset(
+        (page - 1) * page_size
+    ).limit(page_size)

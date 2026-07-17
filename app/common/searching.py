@@ -1,22 +1,27 @@
-def search_items(
-    items: list,
-    search: str,
-    fields: list[str],
-):
+from sqlalchemy import or_
+from sqlalchemy.sql import Select
+
+
+def apply_search(
+    stmt: Select,
+    model,
+    search: str | None,
+    searchable_fields: tuple[str, ...],
+) -> Select:
     """
-    Search a list of objects by specified string fields.
+    Apply case-insensitive search across multiple fields.
     """
 
     if not search:
-        return items
+        return stmt
 
-    search = search.strip().lower()
+    search = f"%{search.strip()}%"
 
-    return [
-        item
-        for item in items
-        if any(
-            search in str(getattr(item, field)).lower()
-            for field in fields
-        )
+    conditions = [
+        getattr(model, field).ilike(search)
+        for field in searchable_fields
     ]
+
+    return stmt.where(
+        or_(*conditions)
+    )

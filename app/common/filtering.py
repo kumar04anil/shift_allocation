@@ -1,22 +1,31 @@
-def filter_items(
-    items: list,
-    **filters,
-):
-    """
-    Generic equality filtering.
-    """
+from sqlalchemy.sql import Select
 
-    result = items
+
+def apply_filters(
+    stmt: Select,
+    model,
+    **filters,
+) -> Select:
+    """
+    Apply equality-based filters to a SQLAlchemy Select statement.
+
+    Example:
+        stmt = apply_filters(
+            stmt,
+            Employee,
+            department="IT",
+            active=True,
+            is_manager=False,
+        )
+    """
 
     for field, value in filters.items():
 
         if value is None:
             continue
 
-        result = [
-            item
-            for item in result
-            if getattr(item, field) == value
-        ]
+        stmt = stmt.where(
+            getattr(model, field) == value
+        )
 
-    return result
+    return stmt
