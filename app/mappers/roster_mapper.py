@@ -1,4 +1,5 @@
-from app.models.roster import Roster, RosterAssignment
+from app.models.roster import Roster
+from app.models.roster_assignment import RosterAssignment
 from app.schemas.roster import (
     RosterResponse,
     AssignmentResponse,

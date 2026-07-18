@@ -8,7 +8,8 @@ from app.common.filtering import apply_filters
 from app.common.pagination import apply_pagination
 from app.common.searching import apply_search
 from app.common.sorting_db import apply_sorting
-from app.models.roster import Roster, RosterAssignment
+from app.models.roster import Roster
+from app.models.roster_assignment import RosterAssignment
 
 
 # ==========================================================

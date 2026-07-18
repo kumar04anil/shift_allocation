@@ -1,22 +1,79 @@
-from datetime import date
-from pydantic import BaseModel
+from sqlalchemy import (
+    Column,
+    Date,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+)
+
+from app.common.mixins import TimestampMixin
 from app.db.base import Base
 
 
-class ApplyLeaveRequest(BaseModel):
-    employee_id: str
+class Leave(
+    Base,
+    TimestampMixin,
+):
+    __tablename__ = "leaves"
 
-    leave_date: date
+    __table_args__ = (
+        UniqueConstraint(
+            "employee_id",
+            "leave_date",
+            name="uq_employee_leave_date",
+        ),
+    )
 
-    reason: str
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True,
+    )
 
-class LeaveResponse(BaseModel):
-    leave_id: str
+    leave_id = Column(
+        String(20),
+        unique=True,
+        nullable=False,
+        index=True,
+    )
 
-    employee_id: str
+    employee_id = Column(
+        String(20),
+        ForeignKey("employees.employee_id"),
+        nullable=False,
+        index=True,
+    )
 
-    leave_date: date
+    leave_type = Column(
+        String(20),
+        nullable=False,
+    )
 
-    reason: str
+    leave_date = Column(
+        Date,
+        nullable=False,
+        index=True,
+    )
 
-    status: str
+    reason = Column(
+        Text,
+        nullable=True,
+    )
+
+    status = Column(
+        String(20),
+        nullable=False,
+        default="PENDING",
+    )
+
+    approved_by = Column(
+        String(20),
+        nullable=True,
+    )
+
+    remarks = Column(
+        Text,
+        nullable=True,
+    )
