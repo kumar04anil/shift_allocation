@@ -4,7 +4,8 @@ Runtime employee context used by Allocation Engine.
 
 from datetime import date
 
-from pydantic import BaseModel, ConfigDict
+from typing import Any
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.models.employee import Employee
 
@@ -20,16 +21,16 @@ class EmployeeContext(BaseModel):
 
     employee: Employee
 
-    is_on_leave: bool = False
-
-    is_week_off: bool = False
-
-    already_allocated: bool = False
-
     is_manager: bool = False
-
     is_shift_incharge: bool = False
 
-    allocated_shift: str | None = None
+    is_on_leave: bool = False
+    is_week_off: bool = False
+    already_allocated: bool = False
 
+    allocated_shift: str | None = None
     allocated_date: date | None = None
+    
+    allocation_priority: int = 0
+
+    metadata: dict[str, Any] = Field(default_factory=dict)
