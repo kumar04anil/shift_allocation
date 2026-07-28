@@ -1,0 +1,35 @@
+"""
+Runtime employee context used by Allocation Engine.
+"""
+
+from datetime import date
+
+from pydantic import BaseModel, ConfigDict
+
+from app.models.employee import Employee
+
+
+class EmployeeContext(BaseModel):
+    """
+    Runtime information about one employee during allocation.
+    """
+
+    model_config = ConfigDict(
+        arbitrary_types_allowed=True,
+    )
+
+    employee: Employee
+
+    is_on_leave: bool = False
+
+    is_week_off: bool = False
+
+    already_allocated: bool = False
+
+    is_manager: bool = False
+
+    is_shift_incharge: bool = False
+
+    allocated_shift: str | None = None
+
+    allocated_date: date | None = None
