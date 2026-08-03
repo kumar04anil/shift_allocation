@@ -4,7 +4,6 @@ from sqlalchemy import (
     Column,
     Date,
     DateTime,
-    ForeignKey,
     Integer,
     String,
     Text,
@@ -13,7 +12,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import relationship
 
 from app.db.base import Base
-from app.enums.roster import AssignmentStatus, RosterStatus
+from app.enums.roster import RosterStatus
 
 
 class Roster(Base):
@@ -21,9 +20,8 @@ class Roster(Base):
 
     __table_args__ = (
         UniqueConstraint(
-            "shift_id",
             "roster_date",
-            name="uq_shift_roster_date",
+            name="uq_roster_date",
         ),
     )
 
@@ -32,13 +30,6 @@ class Roster(Base):
     roster_id = Column(
         String(20),
         unique=True,
-        nullable=False,
-        index=True,
-    )
-
-    shift_id = Column(
-        String(20),
-        ForeignKey("shifts.shift_id"),
         nullable=False,
         index=True,
     )
@@ -52,8 +43,8 @@ class Roster(Base):
     status = Column(
         String(20),
         nullable=False,
-        index=True,
         default=RosterStatus.DRAFT.value,
+        index=True,
     )
 
     version = Column(
@@ -92,8 +83,6 @@ class Roster(Base):
         DateTime,
         nullable=True,
     )
-
-    shift = relationship("Shift")
 
     assignments = relationship(
         "RosterAssignment",

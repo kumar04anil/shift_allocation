@@ -1,0 +1,15 @@
+"""
+Rotation policy.
+"""
+
+SHIFT_INCHARGE_COOLDOWN_DAYS = 3
+
+MAX_CONSECUTIVE_WORKING_DAYS = 6
+
+MAX_CONSECUTIVE_SAME_SHIFT = 7
+
+SHIFT_ROTATION = {
+    "A": "B",
+    "B": "C",
+    "C": "A",
+}

@@ -1,0 +1,9 @@
+"""
+Leave handling policy.
+"""
+
+AUTO_REPLACEMENT_ENABLED = True
+
+ALLOW_OVERTIME_REPLACEMENT = False
+
+MINIMUM_STAFF_AFTER_LEAVE = 5

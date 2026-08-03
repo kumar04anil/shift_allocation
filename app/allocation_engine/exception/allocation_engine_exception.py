@@ -11,4 +11,4 @@ class AllocationEngineException(Exception):
         error_code: str | None = None,
         details: dict | None = None,
     ):
-        ...
+    __str__()

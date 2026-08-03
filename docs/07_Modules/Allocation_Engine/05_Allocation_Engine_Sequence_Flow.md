@@ -200,12 +200,34 @@ Return response.
 Validation order
 
 * Request Validation
-* Configuration Validation
-* Employee Validation
-* Shift Validation
-* Roster Validation
-* Existing Assignment Validation
-* Leave Validation
+
+↓
+
+Context Builder Validation
+
+↓
+
+Employee Validation
+
+↓
+
+Shift Validation
+
+↓
+
+Leave Validation
+
+↓
+
+Roster Validation
+
+↓
+
+Existing Assignment Validation (future)
+
+↓
+
+Final Validation Summary
 
 Validation failures stop execution immediately.
 
@@ -220,31 +242,35 @@ Eligibility Rules
 
 ↓
 
-Leave Rules
+Manager Allocation
 
 ↓
 
-Week-Off Rules
+Shift Incharge Allocation
 
 ↓
 
-Manager Rules
+Employee Allocation
 
 ↓
 
-Shift Incharge Rules
+Week-Off Allocation
 
 ↓
 
-Minimum Staffing Rules
+Leave Adjustment
 
 ↓
 
-Rotation Rules
+Rotation Verification
 
 ↓
 
-Verification Rules
+Minimum Staffing Verification
+
+↓
+
+Conflict Resolution
 ```
 
 Every rule returns either:
@@ -256,19 +282,27 @@ Every rule returns either:
 
 # 7. Allocation Flow
 
-Candidate Selection
+Load Eligible Employees
 
 ↓
 
-Ranking
+Manager Allocation
 
 ↓
 
-Primary Allocation
+Shift Incharge Allocation
 
 ↓
 
-Fairness Optimization
+Employee Allocation
+
+↓
+
+Week-Off Adjustment
+
+↓
+
+Leave Replacement
 
 ↓
 
@@ -280,7 +314,11 @@ Conflict Resolution
 
 ↓
 
-Final Assignment
+Assignment Builder
+
+↓
+
+Allocation Result
 
 The strategy never bypasses mandatory rules.
 
@@ -322,6 +360,24 @@ Log Failure
 ↓
 
 Return Error
+
+Build RosterAssignment entities
+
+↓
+
+Open Transaction
+
+↓
+
+Save Assignments
+
+↓
+
+Update Roster Status
+
+↓
+
+Commit
 ```
 
 ---
@@ -341,6 +397,10 @@ Log events
 * Persistence Completed
 * Allocation Completed
 * Execution Duration
+* Validation Failed
+* Allocation Failed
+* Transaction Rollback
+* Allocation Summary
 
 Sensitive employee information must not be written to logs.
 

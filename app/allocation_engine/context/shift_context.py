@@ -20,16 +20,16 @@ class ShiftContext(BaseModel):
 
     shift: Shift
 
-    required_employees: int = 0
+    minimum_staff: int = 0
 
-    current_employee_count: int = 0
+    allocated_staff: int = 0
 
     required_managers: int = 1
 
-    current_manager_count: int = 0
+    allocated_managers: int = 0
 
     required_shift_incharges: int = 1
 
-    current_shift_incharge_count: int = 0
+    allocated_shift_incharges: int = 0
 
     metadata: dict[str, Any] = Field(default_factory=dict)

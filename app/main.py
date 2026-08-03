@@ -12,6 +12,7 @@ from app.api.shift import router as shift_router
 from app.api.roster import router as roster_router
 from app.api import roster_assignment
 from app.api.leave import router as leave_router
+from app.api import allocation
 
 
 @asynccontextmanager
@@ -56,3 +57,7 @@ app.include_router(shift_router)
 app.include_router(roster_router)
 app.include_router(leave_router)
 app.include_router(leave_router)
+
+app.include_router(
+    allocation.router,
+)
